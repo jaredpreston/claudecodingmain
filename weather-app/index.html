@@ -16,6 +16,7 @@
       flex-direction: column;
       align-items: center;
       padding: 40px 20px;
+      transition: background 1.2s ease;
     }
 
     h1 {
@@ -81,6 +82,49 @@
       padding: 14px 16px;
     }
     .btn-settings:hover { background: rgba(255,255,255,0.12); }
+
+    /* Locate button */
+    .btn-locate {
+      background: rgba(255,255,255,0.08);
+      color: #94a3b8;
+      border: 1.5px solid #334155;
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+    .btn-locate:hover { background: rgba(255,255,255,0.12); }
+    .btn-locate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* Unit toggle */
+    .unit-row {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .unit-toggle {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid #334155;
+      border-radius: 20px;
+      padding: 4px;
+      display: flex;
+      gap: 2px;
+    }
+    .unit-opt {
+      padding: 4px 14px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+    .unit-opt.active {
+      background: rgba(124,58,237,0.3);
+      color: #c4b5fd;
+    }
+    .unit-opt:hover:not(.active) { color: #94a3b8; }
 
     /* Settings panel */
     .settings-panel {
@@ -176,14 +220,46 @@
       flex-wrap: wrap;
       margin-bottom: 20px;
     }
+
+    /* Meta chips with CSS tooltips */
     .meta-chip {
+      position: relative;
       background: rgba(255,255,255,0.06);
       border-radius: 8px;
       padding: 6px 12px;
       font-size: 0.8rem;
       color: #94a3b8;
+      cursor: default;
     }
     .meta-chip span { color: #cbd5e1; font-weight: 600; }
+    .meta-chip[data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.97);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.12);
+      pointer-events: none;
+      z-index: 100;
+      line-height: 1.4;
+    }
+    .meta-chip[data-tooltip]:hover::before {
+      content: '';
+      position: absolute;
+      bottom: calc(100% + 3px);
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: rgba(15, 23, 42, 0.97);
+      pointer-events: none;
+      z-index: 100;
+    }
 
     .section {
       margin-bottom: 16px;
@@ -192,7 +268,6 @@
       border-radius: 14px;
       border: 1px solid rgba(255,255,255,0.06);
     }
-    .section:last-child { margin-bottom: 0; }
 
     .section-label {
       font-size: 0.7rem;
@@ -213,26 +288,84 @@
     .outfit-section .section-text { color: #93c5fd; }
     .hair-section .section-text { color: #86efac; }
 
-    /* Loading spinner */
-    .loading {
+    /* Share row */
+    .share-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .btn-share {
+      background: rgba(255,255,255,0.06);
+      color: #94a3b8;
+      border: 1.5px solid #334155;
+      font-size: 0.82rem;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .btn-share:hover { background: rgba(255,255,255,0.1); color: #cbd5e1; }
+    .share-confirm {
+      font-size: 0.8rem;
+      color: #4ade80;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .share-confirm.visible { opacity: 1; }
+
+    /* Skeleton loading card */
+    @keyframes shimmer {
+      0%   { background-position: -600px 0; }
+      100% { background-position:  600px 0; }
+    }
+    .skel {
+      background: linear-gradient(90deg,
+        rgba(255,255,255,0.04) 25%,
+        rgba(255,255,255,0.1)  50%,
+        rgba(255,255,255,0.04) 75%
+      );
+      background-size: 1200px 100%;
+      animation: shimmer 1.6s infinite linear;
+      border-radius: 8px;
+    }
+    .skeleton-card {
       display: none;
-      flex-direction: column;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 28px;
+      width: 100%;
+      max-width: 520px;
+      backdrop-filter: blur(10px);
+      margin-top: 10px;
+    }
+    .skeleton-card.visible { display: block; }
+    .skeleton-header {
+      display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 30px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .skel-emoji  { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; }
+    .skel-city   { height: 18px; width: 150px; margin-bottom: 8px; }
+    .skel-temp   { height: 32px; width: 90px;  margin-bottom: 6px; }
+    .skel-desc   { height: 13px; width: 110px; }
+    .skeleton-meta { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .skel-chip   { height: 30px; width: 95px; border-radius: 8px; }
+    .skel-section { height: 72px; margin-bottom: 12px; border-radius: 14px; }
+    .skel-section:last-of-type { margin-bottom: 0; }
+    .skeleton-status {
+      text-align: center;
       color: #64748b;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      margin-top: 16px;
     }
-    .loading.visible { display: flex; }
-    .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3px solid rgba(255,255,255,0.08);
-      border-top-color: #7c3aed;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Error */
     .error-msg {
@@ -278,9 +411,17 @@
   </div>
 
   <div class="search-row">
-    <input type="text" id="cityInput" placeholder="Enter a city or region…" />
+    <button class="btn-locate" id="locateBtn" onclick="detectLocation()" title="Use my location" aria-label="Detect my location">📍</button>
+    <input type="text" id="cityInput" placeholder="Enter a city or region…" aria-label="City name" />
     <button class="btn-search" id="searchBtn" onclick="fetchWeather()">Go</button>
-    <button class="btn-settings" onclick="toggleSettings()" title="Settings">⚙️</button>
+    <button class="btn-settings" onclick="toggleSettings()" title="Settings" aria-label="Settings">⚙️</button>
+  </div>
+
+  <div class="unit-row">
+    <div class="unit-toggle" role="group" aria-label="Temperature unit">
+      <span class="unit-opt" id="fBtn" onclick="setUnit('F')" role="button" tabindex="0" aria-pressed="false">°F</span>
+      <span class="unit-opt" id="cBtn" onclick="setUnit('C')" role="button" tabindex="0" aria-pressed="false">°C</span>
+    </div>
   </div>
 
   <div class="settings-panel" id="settingsPanel">
@@ -297,16 +438,32 @@
     </p>
   </div>
 
-  <div class="loading" id="loading">
-    <div class="spinner"></div>
-    <span id="loadingText">Checking the skies…</span>
+  <!-- Skeleton loading card -->
+  <div class="skeleton-card" id="skeletonCard" aria-hidden="true">
+    <div class="skeleton-header">
+      <div class="skel skel-emoji"></div>
+      <div style="flex:1">
+        <div class="skel skel-city"></div>
+        <div class="skel skel-temp"></div>
+        <div class="skel skel-desc"></div>
+      </div>
+    </div>
+    <div class="skeleton-meta">
+      <div class="skel skel-chip"></div>
+      <div class="skel skel-chip"></div>
+      <div class="skel skel-chip"></div>
+    </div>
+    <div class="skel skel-section"></div>
+    <div class="skel skel-section"></div>
+    <div class="skel skel-section"></div>
+    <div class="skeleton-status" id="skeletonStatus">Checking the skies…</div>
   </div>
 
-  <div class="error-msg" id="errorMsg"></div>
+  <div class="error-msg" id="errorMsg" role="alert"></div>
 
   <div class="card" id="resultCard">
     <div class="card-header">
-      <div class="weather-emoji" id="weatherEmoji">🌤</div>
+      <div class="weather-emoji" id="weatherEmoji" aria-hidden="true">🌤</div>
       <div class="weather-main">
         <div class="city-name" id="cityName"></div>
         <div class="temp" id="tempDisplay"></div>
@@ -316,41 +473,76 @@
     <div class="weather-meta" id="weatherMeta"></div>
 
     <div class="section summary-section">
-      <div class="section-label"><span class="section-icon">🌍</span>Weather Vibe</div>
+      <div class="section-label"><span class="section-icon" aria-hidden="true">🌍</span>Weather Vibe</div>
       <div class="section-text" id="summaryText"></div>
     </div>
     <div class="section outfit-section">
-      <div class="section-label"><span class="section-icon">👗</span>What to Wear</div>
+      <div class="section-label"><span class="section-icon" aria-hidden="true">👗</span>What to Wear</div>
       <div class="section-text" id="outfitText"></div>
     </div>
     <div class="section hair-section">
-      <div class="section-label"><span class="section-icon">💇</span>Hair Day Forecast</div>
+      <div class="section-label"><span class="section-icon" aria-hidden="true">💇</span>Hair Day Forecast</div>
       <div class="section-text" id="hairText"></div>
+    </div>
+
+    <div class="share-row">
+      <button class="btn-share" onclick="shareWeather()">📋 Copy Summary</button>
+      <span class="share-confirm" id="shareConfirm" aria-live="polite">Copied! ✓</span>
     </div>
   </div>
 
   <script>
-    // Load saved keys on startup
+    // ── Global state ──────────────────────────────────────────────────────────
+    let currentData = null;  // raw imperial weather data + AI text
+    let currentUnit = localStorage.getItem('unit') || 'F';
+
+    // ── Startup ───────────────────────────────────────────────────────────────
     window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('owmKey').value = localStorage.getItem('owmKey') || '';
       document.getElementById('anthropicKey').value = localStorage.getItem('anthropicKey') || '';
       checkKeys();
+      initUnitToggle();
 
-      // Allow Enter key to search
       document.getElementById('cityInput').addEventListener('keydown', e => {
         if (e.key === 'Enter') fetchWeather();
       });
+
+      // Keyboard accessibility for unit toggle
+      document.querySelectorAll('.unit-opt').forEach(el => {
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setUnit(el.id === 'fBtn' ? 'F' : 'C');
+          }
+        });
+      });
     });
 
+    // ── Unit toggle ───────────────────────────────────────────────────────────
+    function initUnitToggle() {
+      document.getElementById('fBtn').classList.toggle('active', currentUnit === 'F');
+      document.getElementById('fBtn').setAttribute('aria-pressed', currentUnit === 'F');
+      document.getElementById('cBtn').classList.toggle('active', currentUnit === 'C');
+      document.getElementById('cBtn').setAttribute('aria-pressed', currentUnit === 'C');
+    }
+
+    function setUnit(unit) {
+      if (unit !== 'F' && unit !== 'C') return;
+      if (unit === currentUnit) return;
+      currentUnit = unit;
+      localStorage.setItem('unit', unit);
+      initUnitToggle();
+      if (currentData) renderCard();
+    }
+
+    function fToC(f) { return Math.round((f - 32) * 5 / 9); }
+    function mphToKmh(mph) { return Math.round(mph * 1.60934); }
+
+    // ── Settings ──────────────────────────────────────────────────────────────
     function checkKeys() {
       const owm = localStorage.getItem('owmKey');
       const ant = localStorage.getItem('anthropicKey');
-      const banner = document.getElementById('keysBanner');
-      if (!owm || !ant) {
-        banner.classList.add('visible');
-      } else {
-        banner.classList.remove('visible');
-      }
+      document.getElementById('keysBanner').classList.toggle('visible', !owm || !ant);
     }
 
     function toggleSettings() {
@@ -366,6 +558,7 @@
       checkKeys();
     }
 
+    // ── UI helpers ────────────────────────────────────────────────────────────
     function showError(msg) {
       const el = document.getElementById('errorMsg');
       el.textContent = msg;
@@ -377,17 +570,47 @@
     }
 
     function setLoading(text) {
-      document.getElementById('loadingText').textContent = text;
-      document.getElementById('loading').classList.add('visible');
+      document.getElementById('skeletonStatus').textContent = text;
+      document.getElementById('skeletonCard').classList.add('visible');
+      document.getElementById('skeletonCard').removeAttribute('aria-hidden');
       document.getElementById('resultCard').classList.remove('visible');
       document.getElementById('searchBtn').disabled = true;
+      document.getElementById('locateBtn').disabled = true;
     }
 
     function stopLoading() {
-      document.getElementById('loading').classList.remove('visible');
+      document.getElementById('skeletonCard').classList.remove('visible');
+      document.getElementById('skeletonCard').setAttribute('aria-hidden', 'true');
       document.getElementById('searchBtn').disabled = false;
+      document.getElementById('locateBtn').disabled = false;
     }
 
+    // ── Dynamic background themes ─────────────────────────────────────────────
+    function applyWeatherTheme(weatherMain, sunrise, sunset) {
+      const now = Math.floor(Date.now() / 1000);
+      const isDaytime = now >= sunrise && now <= sunset;
+
+      const themes = {
+        Clear:        isDaytime
+          ? 'linear-gradient(135deg, #1a0e00 0%, #3a2200 40%, #6b3e00 100%)'
+          : 'linear-gradient(135deg, #03050f 0%, #070d20 40%, #0c1535 100%)',
+        Rain:         'linear-gradient(135deg, #0a1525 0%, #0d2035 40%, #153555 100%)',
+        Drizzle:      'linear-gradient(135deg, #0d1e2e 0%, #142535 40%, #1a3550 100%)',
+        Thunderstorm: 'linear-gradient(135deg, #08050f 0%, #100a1e 40%, #180f2a 100%)',
+        Snow:         'linear-gradient(135deg, #0d1a30 0%, #162a48 40%, #204060 100%)',
+        Mist:         'linear-gradient(135deg, #111518 0%, #1a1f25 40%, #222835 100%)',
+        Fog:          'linear-gradient(135deg, #111518 0%, #1a1f25 40%, #222835 100%)',
+        Haze:         'linear-gradient(135deg, #181400 0%, #2a2200 40%, #3a3000 100%)',
+        Dust:         'linear-gradient(135deg, #1a1000 0%, #2e1c00 40%, #402800 100%)',
+        Clouds:       'linear-gradient(135deg, #111820 0%, #182030 40%, #203040 100%)',
+      };
+
+      const gradient = themes[weatherMain]
+        || 'linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%)';
+      document.body.style.background = gradient;
+    }
+
+    // ── Weather emoji ─────────────────────────────────────────────────────────
     function weatherEmoji(id, main) {
       if (main === 'Thunderstorm') return '⛈';
       if (main === 'Drizzle') return '🌦';
@@ -400,13 +623,142 @@
       return '🌤';
     }
 
+    // ── Render card from currentData + currentUnit ────────────────────────────
+    function renderCard() {
+      const d = currentData;
+      const isCelsius = currentUnit === 'C';
+      const displayTemp  = isCelsius ? fToC(d.tempF)      : d.tempF;
+      const displayFeels = isCelsius ? fToC(d.feelsLikeF) : d.feelsLikeF;
+      const displayWind  = isCelsius ? mphToKmh(d.windMph) : d.windMph;
+      const windUnit     = isCelsius ? 'km/h' : 'mph';
+      const unit         = currentUnit;
+
+      // Visibility: km for metric, miles for imperial
+      let visibilityDisplay = null;
+      if (d.visibilityM) {
+        visibilityDisplay = isCelsius
+          ? `${Math.round(d.visibilityM / 1000)} km`
+          : `${Math.round(d.visibilityM / 1609.34)} mi`;
+      }
+
+      document.getElementById('weatherEmoji').textContent  = weatherEmoji(d.weatherId, d.weatherMain);
+      document.getElementById('cityName').textContent      = d.cityName;
+      document.getElementById('tempDisplay').textContent   = `${displayTemp}°${unit}`;
+      document.getElementById('weatherDesc').textContent   = d.desc;
+
+      const humidityTip = d.humidity >= 70
+        ? 'High — may feel muggy or cause frizz'
+        : d.humidity <= 30 ? 'Low — air feels dry' : 'Comfortable humidity level';
+      const windTip = d.windMph >= 20
+        ? 'Strong winds — hold onto your hat!'
+        : d.windMph >= 10 ? 'Noticeable breeze today' : 'Light winds';
+
+      const metaItems = [
+        { html: `Feels like <span>${displayFeels}°${unit}</span>`,
+          tip: 'Apparent temperature accounting for wind & humidity' },
+        { html: `Humidity <span>${d.humidity}%</span>`, tip: humidityTip },
+        { html: `Wind <span>${displayWind} ${windUnit}</span>`,  tip: windTip },
+      ];
+      if (visibilityDisplay) {
+        metaItems.push({ html: `Visibility <span>${visibilityDisplay}</span>`,
+          tip: 'How far you can see clearly' });
+      }
+
+      document.getElementById('weatherMeta').innerHTML = metaItems
+        .map(i => `<div class="meta-chip" data-tooltip="${i.tip}">${i.html}</div>`)
+        .join('');
+
+      document.getElementById('summaryText').textContent = d.summary;
+      document.getElementById('outfitText').textContent  = d.outfit;
+      document.getElementById('hairText').textContent    = d.hairDay;
+    }
+
+    // ── Share / copy summary ──────────────────────────────────────────────────
+    async function shareWeather() {
+      if (!currentData) return;
+      const isCelsius = currentUnit === 'C';
+      const displayTemp = isCelsius ? fToC(currentData.tempF) : currentData.tempF;
+      const unit = currentUnit;
+
+      const text = [
+        `🌤 Weather in ${currentData.cityName}`,
+        `${displayTemp}°${unit} — ${currentData.desc}`,
+        '',
+        `👗 What to Wear: ${currentData.outfit}`,
+        `💇 Hair Day: ${currentData.hairDay}`,
+        '',
+        '— Weather Stylist',
+      ].join('\n');
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback for browsers that block clipboard without HTTPS
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const success = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (!success) return; // copy failed silently — don't show confirmation
+      }
+
+      const confirm = document.getElementById('shareConfirm');
+      confirm.classList.add('visible');
+      setTimeout(() => confirm.classList.remove('visible'), 2500);
+    }
+
+    // ── Geolocation ───────────────────────────────────────────────────────────
+    function detectLocation() {
+      if (!navigator.geolocation) {
+        showError('Geolocation is not supported by your browser. Please enter a city name.');
+        return;
+      }
+
+      const owmKey      = localStorage.getItem('owmKey');
+      const anthropicKey = localStorage.getItem('anthropicKey');
+      if (!owmKey || !anthropicKey) {
+        document.getElementById('settingsPanel').classList.add('open');
+        showError('Please add your API keys in settings first.');
+        return;
+      }
+
+      const btn = document.getElementById('locateBtn');
+      btn.textContent = '⏳';
+      btn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        ({ coords: { latitude: lat, longitude: lon } }) => {
+          btn.textContent = '📍';
+          btn.disabled = false;
+          clearError();
+          const coordQ = `lat=${lat}&lon=${lon}`;
+          fetchWeatherData(coordQ, coordQ);
+        },
+        err => {
+          btn.textContent = '📍';
+          btn.disabled = false;
+          const msgs = {
+            1: 'Location access was denied. Please enter a city name.',
+            2: 'Location unavailable. Please enter a city name.',
+            3: 'Location request timed out. Please enter a city name.',
+          };
+          showError(msgs[err.code] || 'Could not detect location. Please enter a city name.');
+        },
+        { timeout: 10000 }
+      );
+    }
+
+    // ── Search by city name ───────────────────────────────────────────────────
     async function fetchWeather() {
       const city = document.getElementById('cityInput').value.trim();
       if (!city) return;
 
-      const owmKey = localStorage.getItem('owmKey');
+      const owmKey      = localStorage.getItem('owmKey');
       const anthropicKey = localStorage.getItem('anthropicKey');
-
       if (!owmKey || !anthropicKey) {
         document.getElementById('settingsPanel').classList.add('open');
         showError('Please add your API keys in settings first.');
@@ -414,75 +766,100 @@
       }
 
       clearError();
+      await fetchWeatherData(
+        `q=${encodeURIComponent(city)}`,
+        `q=${encodeURIComponent(city)}`
+      );
+    }
+
+    // ── Core fetch + render ───────────────────────────────────────────────────
+    async function fetchWeatherData(weatherQ, forecastQ) {
+      const owmKey      = localStorage.getItem('owmKey');
+      const anthropicKey = localStorage.getItem('anthropicKey');
+
       setLoading('Checking the skies…');
 
       try {
-        // Fetch current weather
+        // Current weather
         const weatherRes = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${owmKey}&units=imperial`
+          `https://api.openweathermap.org/data/2.5/weather?${weatherQ}&appid=${owmKey}&units=imperial`
         );
         const weather = await weatherRes.json();
 
         if (weather.cod !== 200) {
           stopLoading();
-          showError(weather.message || 'City not found. Try a different spelling.');
+          const friendlyErrors = {
+            '404': 'City not found — try a different spelling or check for typos.',
+            '401': 'Invalid OpenWeatherMap API key — please check your settings.',
+          };
+          showError(friendlyErrors[String(weather.cod)] || weather.message || 'Could not fetch weather. Please try again.');
           return;
         }
 
-        // Fetch 3h forecast for rain probability
+        // Update input to show resolved city name
+        document.getElementById('cityInput').value = weather.name;
+
+        // 3-hour forecast for rain check
         const forecastRes = await fetch(
-          `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${owmKey}&units=imperial&cnt=8`
+          `https://api.openweathermap.org/data/2.5/forecast?${forecastQ}&appid=${owmKey}&units=imperial&cnt=8`
         );
         const forecast = await forecastRes.json();
 
-        const temp = Math.round(weather.main.temp);
-        const feelsLike = Math.round(weather.main.feels_like);
-        const humidity = weather.main.humidity;
-        const windSpeed = Math.round(weather.wind.speed);
-        const desc = weather.weather[0].description;
-        const weatherId = weather.weather[0].id;
+        const tempF      = Math.round(weather.main.temp);
+        const feelsLikeF = Math.round(weather.main.feels_like);
+        const humidity   = weather.main.humidity;
+        const windMph    = Math.round(weather.wind.speed);
+        const desc       = weather.weather[0].description;
+        const weatherId  = weather.weather[0].id;
         const weatherMain = weather.weather[0].main;
-        const cityName = weather.name + (weather.sys?.country ? `, ${weather.sys.country}` : '');
-        const visibility = weather.visibility ? `${Math.round(weather.visibility / 1000)} km` : null;
+        const cityName   = weather.name + (weather.sys?.country ? `, ${weather.sys.country}` : '');
+        const visibilityM = weather.visibility || null;  // raw meters
+        const sunrise    = weather.sys.sunrise;
+        const sunset     = weather.sys.sunset;
 
-        // Check for upcoming rain
         const nextRain = forecast.list?.slice(0, 4).find(f =>
           f.weather[0].main === 'Rain' || f.weather[0].main === 'Drizzle' || (f.pop && f.pop > 0.4)
         );
-        const rainNote = nextRain ? `Rain is expected in the next few hours (probability: ${Math.round((nextRain.pop || 0.5) * 100)}%).` : 'No rain expected in the next several hours.';
+        const rainNote = nextRain
+          ? `Rain is expected in the next few hours (probability: ${Math.round((nextRain.pop || 0.5) * 100)}%).`
+          : 'No rain expected in the next several hours.';
 
         setLoading('Consulting the style oracle…');
 
-        // Call Claude API
+        // Claude API
         const claudeRes = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'x-api-key': anthropicKey,
             'anthropic-version': '2023-06-01',
-            'anthropic-dangerous-direct-browser-access': 'true'
+            'anthropic-dangerous-direct-browser-access': 'true',
           },
           body: JSON.stringify({
             model: 'claude-sonnet-4-6',
             max_tokens: 350,
             messages: [{
               role: 'user',
-              content: `Current weather in ${cityName}: ${desc}, ${temp}°F (feels like ${feelsLike}°F), humidity ${humidity}%, wind ${windSpeed} mph. ${rainNote}
+              content: `Current weather in ${cityName}: ${desc}, ${tempF}°F (feels like ${feelsLikeF}°F), humidity ${humidity}%, wind ${windMph} mph. ${rainNote}
 
 Respond with ONLY valid JSON in exactly this format (no markdown, no extra text):
 {
   "summary": "One casual, fun sentence describing what the weather feels like today.",
   "outfit": "Specific clothing recommendation for this weather. Be practical and specific.",
   "hairDay": "Describe what kind of hair day it will be based on humidity, wind, and rain. Be witty and fun."
-}`
-            }]
-          })
+}`,
+            }],
+          }),
         });
 
         if (!claudeRes.ok) {
           const err = await claudeRes.json().catch(() => ({}));
           stopLoading();
-          showError(`Claude API error: ${err.error?.message || claudeRes.statusText}`);
+          const claudeErrors = {
+            401: 'Invalid Anthropic API key — please check your settings.',
+            429: 'Rate limit reached — please wait a moment and try again.',
+          };
+          showError(claudeErrors[claudeRes.status] || `Claude API error: ${err.error?.message || claudeRes.statusText}`);
           return;
         }
 
@@ -499,25 +876,15 @@ Respond with ONLY valid JSON in exactly this format (no markdown, no extra text)
           return;
         }
 
-        // Render results
-        document.getElementById('weatherEmoji').textContent = weatherEmoji(weatherId, weatherMain);
-        document.getElementById('cityName').textContent = cityName;
-        document.getElementById('tempDisplay').textContent = `${temp}°F`;
-        document.getElementById('weatherDesc').textContent = desc;
+        // Store raw data globally so unit toggle can re-render without re-fetching
+        currentData = {
+          tempF, feelsLikeF, humidity, windMph,
+          desc, weatherId, weatherMain, cityName, visibilityM,
+          summary: parsed.summary, outfit: parsed.outfit, hairDay: parsed.hairDay,
+        };
 
-        const metaItems = [
-          `Feels like <span>${feelsLike}°F</span>`,
-          `Humidity <span>${humidity}%</span>`,
-          `Wind <span>${windSpeed} mph</span>`,
-        ];
-        if (visibility) metaItems.push(`Visibility <span>${visibility}</span>`);
-        document.getElementById('weatherMeta').innerHTML = metaItems
-          .map(t => `<div class="meta-chip">${t}</div>`)
-          .join('');
-
-        document.getElementById('summaryText').textContent = parsed.summary;
-        document.getElementById('outfitText').textContent = parsed.outfit;
-        document.getElementById('hairText').textContent = parsed.hairDay;
+        applyWeatherTheme(weatherMain, sunrise, sunset);
+        renderCard();
 
         stopLoading();
         document.getElementById('resultCard').classList.add('visible');
